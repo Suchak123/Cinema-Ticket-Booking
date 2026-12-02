@@ -39,7 +39,7 @@ func main() {
 	mux.HandleFunc("PUT /sessions/{sessionID}/confirm", bookingHandler.ConfirmSession)
 	mux.HandleFunc("DELETE /sessions/{sessionID}", bookingHandler.ReleaseSession)
 
-	addr := env("LISTEN_ADDR", ":8080")
+	addr := env("LISTEN_ADDR", ":"+env("PORT", "8080")) // Vercel sets PORT
 	log.Printf("listening on %s", addr)
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		log.Fatal(err)
